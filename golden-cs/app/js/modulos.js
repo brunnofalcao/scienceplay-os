@@ -106,7 +106,29 @@
   const ativos = () => membros().filter((m) => m.ativo);
   const filaDe = (mid) => (AP.linhas('fila') || []).filter((f) => f.mid === mid);
 
+  // situação da Hotmart, lida da configuração que a entrada da Hotmart atualiza a cada evento
+  const hotmart = () => (AP.config && AP.config.hotmart) || {};
+  const quando = (iso) => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+  };
+  function faixaHotmart() {
+    const f = document.getElementById('fin-fonte');
+    if (!f) return;
+    const h = hotmart();
+    const selo = f.querySelector('.ap-selo');
+    const tit = f.querySelector('.ap-estado-titulo');
+    const txt = f.querySelector('.ap-estado-texto');
+    if (h.ligado) {
+      selo.dataset.tom = 'ok';
+      selo.textContent = 'Ligada';
+      tit.textContent = 'Hotmart ligada a este painel';
+      txt.textContent = 'Atraso, recusa, regularização, reembolso e cancelamento dos produtos do ecossistema Golden mudam a situação sozinhos. Último aviso da Hotmart: ' + (quando(h.ultimo_contato_em) || 'sem data') + '. O que foi combinado por fora da Hotmart continua sendo ajustado à mão.';
+    }
+  }
   window.dash.draw('fin-kpis', (box) => {
+    faixaHotmart();
     if (semDados(box, 'membros')) return;
     const a = ativos();
     const n = (t) => a.filter((m) => pgTipo(m) === t).length;
@@ -1045,7 +1067,9 @@
       { nome: 'Banco e login', tom: 'ok', selo: 'Ligado', texto: 'Tabelas do painel no banco do Science Play OS, com segurança por linha. As contas e as senhas são as do Science Play OS.', lista: ['Leitura: permissão cs.view. Registro: cs.edit. Administração: master.', 'Alterações de cadastro, regras e acessos ficam na auditoria.'] },
       { nome: 'Endereço cs.scienceplay.com', tom: noDominio ? 'ok' : 'falta', selo: noDominio ? 'Ligado' : 'Falta configuração', texto: noDominio ? 'O painel já responde pelo endereço próprio.' : 'O painel está publicado, mas o endereço próprio depende de um registro no DNS do domínio.', lista: noDominio ? [] : ['No gerenciador de DNS de scienceplay.com, criar o registro CNAME com nome cs apontando para a Vercel.', 'No Supabase, incluir o endereço novo na lista de redirecionamento do login, para o e-mail de troca de senha voltar para cá.'] },
       { nome: 'Função de acessos', tom: I.funcao === 'ok' ? 'ok' : 'falta', selo: I.funcao === 'ok' ? 'Ligada' : I.funcao === 'conferindo' ? 'Conferindo' : 'Falta configuração', texto: 'Cria pessoa, confirma e-mail e gera o link de primeiro acesso. Roda no servidor, com a chave de serviço que nunca sai de lá.', lista: I.funcao === 'ok' ? [] : ['Publicar a função gcs-admin no Supabase do Science Play OS.'] },
-      { nome: 'Hotmart', tom: 'falta', selo: 'Falta configuração', texto: 'Hoje o pagamento e o uso da área de membros entram por carga. Com a Hotmart ligada, recusa, atraso, regularização e acesso entram sozinhos.', lista: ['Credenciais da API da Hotmart, digitadas por você no cofre do servidor.', 'Webhook da Hotmart apontando para o painel: compra aprovada, atrasada, cancelada, reembolso, chargeback e assinatura.', 'Dizer quais produtos da Hotmart são do ecossistema Golden.'] },
+      hotmart().ligado
+        ? { nome: 'Hotmart', tom: 'ok', selo: 'Ligada', texto: 'Os eventos dos produtos do ecossistema Golden (Ecossistema Golden e A Mesa) entram sozinhos e mudam a situação de pagamento. Último aviso: ' + (quando(hotmart().ultimo_contato_em) || 'sem data') + '.', lista: [] }
+        : { nome: 'Hotmart', tom: 'falta', selo: 'Falta configuração', texto: 'A entrada da Hotmart já está publicada no servidor. Falta a Hotmart começar a avisar.', lista: ['No cofre de segredos das funções do Supabase, guardar o token da Hotmart com o nome HOTMART_HOTTOK. Você copia o token na Hotmart e cola lá.', 'Na Hotmart, em Ferramentas > Webhook, cadastrar o endereço da entrada do painel com os eventos de compra, assinatura e área de membros.'] },
       { nome: 'WhatsApp · Atendimento Science Play', tom: canalLigado('whatsapp') ? 'ok' : 'falta', selo: canalLigado('whatsapp') ? 'Ligado' : 'Falta configuração', texto: 'O envio automático sai pelo número do Atendimento, pela API oficial da Meta. Até lá, toda mensagem é copiada e enviada por quem atende.', lista: ['Token e identificador do número, digitados por você no cofre do servidor.', 'Cada modelo de utilidade aprovado na Meta. A situação de cada um fica em Mensagens.', 'Aceite de mensagens marcado no cadastro de cada membro.'] },
       { nome: 'E-mail de avisos', tom: canalLigado('email') ? 'ok' : 'falta', selo: canalLigado('email') ? 'Ligado' : 'Falta configuração', texto: 'Para o e-mail de aniversário e para os avisos internos de Brunno e Yasmin.', lista: ['Chave do serviço de e-mail, digitada por você no cofre do servidor.', 'Remetente em um domínio verificado.'] },
       { nome: 'Helena', tom: canalLigado('helena') ? 'ok' : 'modulo', selo: canalLigado('helena') ? 'Ligada' : 'Este módulo ainda precisa ser conectado', texto: 'Pagamento com problema já gera o aviso para a Helena no banco. Falta a ponte: o sistema dela precisa de uma porta para receber.', lista: ['Do lado do sistema financeiro: uma entrada para avisos de fora.', 'Daqui sai: membro, nível, situação do pagamento e próximo passo. Sem valores.'] },
