@@ -11,7 +11,7 @@ const cors = {
 };
 const json = (corpo: unknown, status = 200) =>
   new Response(JSON.stringify(corpo), { status, headers: { ...cors, "Content-Type": "application/json; charset=utf-8" } });
-const PAPEL: Record<string, string> = { cs: "cs_manager", leitura: "support_operator" };
+const ACESSOS = ["cs", "leitura"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
@@ -71,16 +71,18 @@ Deno.serve(async (req) => {
       case "criar": {
         const nome = String(corpo.nome ?? "").trim();
         const email = String(corpo.email ?? "").trim().toLowerCase();
-        const papel = PAPEL[String(corpo.acesso ?? "")];
-        if (nome.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !papel) return json({ erro: "Confira o nome, o e-mail e o acesso." }, 400);
-        const { data, error } = await adm.auth.admin.createUser({ email, email_confirm: true, user_metadata: { name: nome, role: papel } });
+        const acesso = String(corpo.acesso ?? "");
+        if (nome.length < 2 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !ACESSOS.includes(acesso)) return json({ erro: "Confira o nome, o e-mail e o acesso." }, 400);
+        // a conta nasce sem papel especial: quem dá o acesso é o banco, com a permissão do master conferida de novo
+        const { data, error } = await adm.auth.admin.createUser({ email, email_confirm: true, user_metadata: { name: nome } });
         if (error || !data?.user) {
           const ja = /already|registered|exists/i.test(error?.message ?? "");
           return json({ erro: ja ? "Já existe uma conta com esse e-mail no Science Play OS. Defina o acesso dela na lista." : "Não foi possível criar a conta." }, ja ? 409 : 400);
         }
+        const { error: erroAcesso } = await eu.rpc("gcs_definir_acesso", { p_id: data.user.id, p_acesso: acesso });
         const token = await link(email);
-        await registrar("criar", data.user.id, { email, papel });
-        return json({ ok: true, id: data.user.id, token });
+        await registrar("criar", data.user.id, { email, acesso, acesso_definido: !erroAcesso });
+        return json({ ok: true, id: data.user.id, token, aviso: erroAcesso ? "Conta criada, mas o acesso não foi definido. Defina na lista de pessoas." : undefined });
       }
 
       default:

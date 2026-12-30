@@ -75,6 +75,7 @@ create table public.gcs_regras (
   atualizado_em timestamptz not null default now(),
   atualizado_por uuid
 );
+create index gcs_regras_modelo on public.gcs_regras (modelo_id);
 
 create table public.gcs_fila (
   id uuid primary key default gen_random_uuid(),
@@ -96,6 +97,8 @@ create table public.gcs_fila (
 );
 create index gcs_fila_agenda on public.gcs_fila (situacao, agendado_para);
 create index gcs_fila_mid on public.gcs_fila (mid);
+create index gcs_fila_regra on public.gcs_fila (regra_id);
+create index gcs_fila_modelo on public.gcs_fila (modelo_id);
 
 create table public.gcs_config (
   chave text primary key check (chave ~ '^[a-z0-9_]{2,60}$'),
@@ -307,7 +310,7 @@ create policy gcs_config_incluir on public.gcs_config for insert to authenticate
 create policy gcs_config_alterar on public.gcs_config for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 create policy gcs_config_apagar on public.gcs_config for delete to authenticated using ((select public.is_admin()));
 
-revoke all on public.gcs_membros, public.gcs_docs, public.gcs_hotmart, public.gcs_zoom, public.gcs_modelos, public.gcs_regras, public.gcs_fila, public.gcs_config from anon;
+revoke all on public.gcs_membros, public.gcs_docs, public.gcs_hotmart, public.gcs_zoom, public.gcs_modelos, public.gcs_regras, public.gcs_fila, public.gcs_config from anon, authenticated;
 grant select, insert, update, delete on public.gcs_membros, public.gcs_docs, public.gcs_hotmart, public.gcs_zoom, public.gcs_modelos, public.gcs_regras, public.gcs_fila, public.gcs_config to authenticated;
 
 -- ============ funções que o aplicativo chama ============
@@ -410,6 +413,13 @@ grant execute on function public.gcs_eu() to authenticated;
 grant execute on function public.gcs_usuarios() to authenticated;
 grant execute on function public.gcs_definir_acesso(uuid, text) to authenticated;
 grant execute on function public.gcs_doc_mesclar(text, text, jsonb) to authenticated;
+-- as funções de apoio não ficam abertas para visitante
+revoke execute on function public.gcs_tem_venda(text) from public, anon;
+revoke execute on function public.gcs_pagamento_problema(text) from public, anon;
+revoke execute on function public.gcs_jsonb_mescla(jsonb, jsonb) from public, anon;
+grant execute on function public.gcs_tem_venda(text) to authenticated, service_role;
+grant execute on function public.gcs_pagamento_problema(text) to authenticated, service_role;
+grant execute on function public.gcs_jsonb_mescla(jsonb, jsonb) to authenticated, service_role;
 
 -- ============ atualização ao vivo entre quem está com o painel aberto ============
 do $$
