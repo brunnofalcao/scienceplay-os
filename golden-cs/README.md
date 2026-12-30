@@ -16,18 +16,20 @@ Painel de CS do Golden (Science Play). Aplicativo estático, sem etapa de build,
   - `js/vendor/` · supabase-js e d3 em cópia local (nada vem de CDN)
   - `vercel.json` · cabeçalhos de segurança (CSP) e cache
 - `supabase/001_estrutura.sql` · tabelas `gcs_*`, segurança por linha, gatilhos e funções
+- `supabase/002_protege_papeis.sql` · só administrador define papel
 - `supabase/functions/gcs-admin/` · função de acessos (confirmar e-mail, link de primeiro acesso, criar pessoa)
 
 ## Publicação
 
 - Vercel · projeto com Root Directory `golden-cs/app`, sem framework e sem comando de build
-- Domínio · cs.scienceplay.com (CNAME no DNS do domínio)
+- Domínio · https://cs.scienceplay.com (CNAME `cs` no DNS do domínio, apontando para a Vercel)
 - Ao mudar um arquivo de `css/` ou `js/`, subir o número em `?v=` no `index.html` e em `js/config.js`
 
 ## Banco
 
 - Projeto Supabase do Science Play OS. O painel usa o login, os papéis e as permissões que já existem lá (`cs.view`, `cs.edit`, `is_admin`).
-- Ordem de instalação: `001_estrutura.sql`, depois as cargas (modelos e regras, carteira, acessos), depois a função `gcs-admin`.
+- Ordem de instalação: `001_estrutura.sql`, `002_protege_papeis.sql`, depois as cargas (modelos e regras, carteira, acessos) e a função `gcs-admin`.
+- `002_protege_papeis.sql` vale para o Science Play OS inteiro: cadastro novo nasce como `member` e só administrador muda papel.
 - As cargas não ficam neste repositório.
 
 ## O que não entra aqui
