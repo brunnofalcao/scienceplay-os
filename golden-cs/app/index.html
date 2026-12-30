@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="referrer" content="no-referrer">
+<title>Golden · Customer Success</title>
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css?v=1.0.0">
+<link rel="stylesheet" href="css/painel.css?v=1.0.0">
+<link rel="stylesheet" href="css/app.css?v=1.0.0">
+<script src="js/tema.js?v=1.0.0"></script>
+</head>
+<body>
+
+<div class="abrindo" id="abrindo" aria-hidden="true"><span class="abrindo-corte"></span></div>
+<noscript><div class="tela"><div class="tela-caixa"><h1 class="tela-titulo">Golden · Customer Success</h1><p class="tela-texto">Este painel precisa de JavaScript ligado no navegador.</p></div></div></noscript>
+
+<!-- ===================== ENTRADA ===================== -->
+<div class="entrada" id="entrada" hidden>
+  <div class="entrada-cena">
+    <img class="entrada-foto" src="img/cena.webp" alt="" width="1920" height="1080" decoding="async">
+    <img class="marca-golden" src="img/golden.png" alt="Golden Group" width="640" height="342">
+    <div class="entrada-frase">
+      <p class="entrada-olho">Customer Success</p>
+      <h1 class="entrada-titulo">Nenhum membro sem <em>resposta</em>.</h1>
+      <p class="entrada-sub">O acompanhamento de cada membro do Golden, em um lugar só.</p>
+    </div>
+  </div>
+  <div class="entrada-lado">
+    <form class="entrada-form" id="form-entrada" novalidate>
+      <h2 class="entrada-h">Entrar</h2>
+      <p class="entrada-p">Use o e-mail e a senha do Science Play OS.</p>
+      <label class="entrada-campo" for="en-email">E-mail
+        <input class="entrada-input" type="email" id="en-email" name="email" autocomplete="username" inputmode="email" required>
+      </label>
+      <label class="entrada-campo" for="en-senha">Senha
+        <input class="entrada-input" type="password" id="en-senha" name="senha" autocomplete="current-password" required>
+      </label>
+      <p class="entrada-erro" id="en-erro" role="alert" hidden></p>
+      <p class="entrada-ok" id="en-ok" role="status" hidden></p>
+      <button type="submit" class="ap-btn" id="en-entrar">Entrar</button>
+      <button type="button" class="entrada-link" id="en-esqueci">Esqueci minha senha</button>
+    </form>
+
+    <form class="entrada-form" id="form-senha" novalidate hidden>
+      <h2 class="entrada-h">Defina sua senha</h2>
+      <p class="entrada-p">Você entra com ela daqui em diante. Pelo menos 8 caracteres, com letras e números.</p>
+      <input type="text" name="email" id="se-email" autocomplete="username" class="so-leitor" tabindex="-1" aria-hidden="true" readonly>
+      <label class="entrada-campo" for="se-senha">Nova senha
+        <input class="entrada-input" type="password" id="se-senha" name="nova-senha" autocomplete="new-password" minlength="8" required>
+      </label>
+      <label class="entrada-campo" for="se-repete">Repita a senha
+        <input class="entrada-input" type="password" id="se-repete" name="repete-senha" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="entrada-erro" id="se-erro" role="alert" hidden></p>
+      <button type="submit" class="ap-btn" id="se-salvar">Salvar e entrar</button>
+    </form>
+    <p class="entrada-pe"><img src="img/b2n.png" alt="B2N" width="220" height="83"> <span>Science Play · uso interno da equipe</span></p>
+  </div>
+</div>
+
+<!-- ===================== ESTADOS ===================== -->
+<div class="tela" id="tela-estado" hidden>
+  <div class="tela-caixa">
+    <img class="marca-golden" src="img/golden.png" alt="Golden Group" width="640" height="342">
+    <span class="ap-selo" id="estado-selo" data-tom="falta"></span>
+    <h1 class="tela-titulo" id="estado-titulo"></h1>
+    <p class="tela-texto" id="estado-texto"></p>
+    <div class="tela-acoes">
+      <button type="button" class="ap-btn" id="estado-tentar">Tentar de novo</button>
+      <button type="button" class="ap-btn ap-btn-sec" id="estado-sair">Sair</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APLICATIVO ===================== -->
+<div class="app" id="app" hidden>
+
+  <aside class="nav" id="nav" aria-label="Seções do painel">
+    <div class="nav-marca">
+      <img class="marca-golden" src="img/golden.png" alt="Golden Group" width="640" height="342">
+      <p class="nav-rotulo">Customer<br>Success</p>
+    </div>
+    <div class="nav-lista" id="nav-lista" role="tablist" aria-orientation="vertical">
+      <span class="nav-marcador" id="nav-marcador" data-parado aria-hidden="true"></span>
+      <p class="nav-grupo">Rotina</p>
+      <button type="button" class="gcs-aba" role="tab" id="aba-hoje" data-aba="hoje" aria-controls="hoje" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Hoje</span><b class="nav-conta" data-conta="hoje"></b></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-carteira" data-aba="carteira" aria-controls="carteira" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Carteira</span></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-ficha" data-aba="ficha" aria-controls="ficha" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Ficha do membro</span></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-encontros" data-aba="encontros" aria-controls="encontros" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg><span>Encontros e presença</span></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-boletim" data-aba="boletim" aria-controls="boletim" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg><span>Boletim de sexta</span></button>
+      <p class="nav-grupo">Leitura</p>
+      <button type="button" class="gcs-aba" role="tab" id="aba-indicadores" data-aba="indicadores" aria-controls="indicadores" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Indicadores</span></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-financeiro" data-aba="financeiro" aria-controls="financeiro" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 14h4"/></svg><span>Financeiro</span><b class="nav-conta" data-conta="financeiro" data-tom="risco"></b></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-automacao" data-aba="automacao" aria-controls="automacao" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6c0-3 16-3 16 0v12c0 3-16 3-16 0zM4 6c0 3 16 3 16 0M4 12c0 3 16 3 16 0"/></svg><span>Fontes de dados</span></button>
+      <p class="nav-grupo">Comunicação</p>
+      <button type="button" class="gcs-aba" role="tab" id="aba-mensagens" data-aba="mensagens" aria-controls="mensagens" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg><span>Mensagens</span></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-agenda" data-aba="agenda" aria-controls="agenda" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5h4"/></svg><span>Agenda e fila</span><b class="nav-conta" data-conta="agenda"></b></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-avisos" data-aba="avisos" aria-controls="avisos" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 22h4"/></svg><span>Avisos</span></button>
+      <p class="nav-grupo" data-pede="master" hidden>Administração</p>
+      <button type="button" class="gcs-aba" role="tab" id="aba-usuarios" data-aba="usuarios" aria-controls="usuarios" aria-selected="false" tabindex="-1" data-pede="master" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 5a3.5 3.5 0 0 1 0 7M18 14.5c2.500 0.600 4 2.300 4 5.500"/></svg><span>Usuários</span></button>
+      <button type="button" class="gcs-aba" role="tab" id="aba-integracoes" data-aba="integracoes" aria-controls="integracoes" aria-selected="false" tabindex="-1" data-pede="master" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 0 1-12 0zM12 18v3"/></svg><span>Integrações</span></button>
+    </div>
+    <div class="nav-pe">
+      <div class="nav-pessoa">
+        <span class="nav-iniciais" id="eu-iniciais" aria-hidden="true"></span>
+        <span class="nav-quem"><span class="nav-nome" id="eu-nome"></span><span class="nav-papel" id="eu-papel"></span></span>
+        <button type="button" class="ap-btn nav-sair" id="bt-sair">Sair</button>
+      </div>
+      <p class="nav-assina"><img src="img/b2n.png" alt="B2N" width="220" height="83"><span>Science Play · uso interno</span></p>
+    </div>
+  </aside>
+  <div class="veu" id="veu" aria-hidden="true"></div>
+
+  <div class="palco">
+    <header class="topo">
+      <button type="button" class="ap-icone topo-menu" id="bt-menu" aria-label="Abrir o menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="topo-onde">
+        <p class="topo-olho">Golden · Customer Success</p>
+        <h1 class="topo-titulo" id="titulo">Hoje</h1>
+      </div>
+      <div class="topo-acoes">
+        <button type="button" class="topo-busca" id="bt-busca" aria-label="Buscar membro ou seção"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><span>Buscar membro</span><kbd>Ctrl K</kbd></button>
+        <button type="button" class="ap-icone" id="bt-atualizar" aria-label="Atualizar os dados" title="Atualizar os dados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.600M20 4v5h-5"/></svg></button>
+        <button type="button" class="ap-icone" id="bt-tema" aria-label="Trocar entre tema escuro e claro" title="Tema claro ou escuro"><svg class="tema-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><svg class="tema-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg></button>
+      </div>
+    </header>
+    <div class="faixa" id="faixa-leitura" hidden><b>Acesso de leitura.</b> Você vê o painel inteiro, mas não registra nem altera. Quem define o acesso é o administrador master.</div>
+    <div class="faixa" id="faixa-rede" data-tom="risco" role="alert" hidden><b>Não foi possível carregar este módulo.</b> <span id="faixa-rede-texto"></span> <button type="button" class="ap-btn ap-btn-ter ap-btn-mini" id="bt-rede">Tentar de novo</button></div>
+
+    <main class="palco-corpo" id="palco">
+<div class="gcs" id="gcs">
+
+  <div class="gcs-avisos">
+    <p class="gcs-aviso gcs-aviso-erro" id="nao-salvo" role="alert" hidden>Isso não foi salvo. Só quem tem permissão de edição neste painel consegue registrar. Se você já tem, tente de novo.</p>
+    <p class="gcs-aviso gcs-aviso-ok" id="salvo" role="status" hidden>Salvo.</p>
+    <p class="gcs-aviso gcs-aviso-erro" id="nao-copiou" role="alert" hidden>Não deu para copiar automaticamente. Selecione o texto na tela e copie.</p>
+    <textarea class="gcs-copia" id="area-copia" tabindex="-1" aria-hidden="true" readonly></textarea>
+  </div>
+
+  <section class="gcs-sec" id="hoje" role="tabpanel" aria-labelledby="aba-hoje">
+
+    <p class="frase-dia" id="frase"><b class="dash-skeleton" data-draw="num" data-source="resumo" data-field="ativos" data-row="0"></b> pessoas com acesso ativo.
+      <b class="dash-skeleton" data-draw="num" data-source="resumo" data-field="sem_contato" data-row="0"></b> estão sem contato registrado no prazo,
+      <b class="dash-skeleton" data-draw="num" data-source="resumo" data-field="renov_abertas" data-row="0"></b> com a renovação em aberto e
+      <b class="dash-skeleton" data-draw="num" data-source="resumo" data-field="ciclos_aviso" data-row="0"></b> com o ciclo terminando nos próximos <span data-draw="cfg" data-cfg="avisoCiclo"></span> dias.</p>
+
+    <div class="gcs-kpis" id="numeros-do-dia" data-embeddable>
+      <div class="gcs-kpi" id="kpi-ativos">
+        <p class="gcs-kpi-rot">Acesso ativo</p>
+        <p class="gcs-kpi-num dash-skeleton" data-draw="num" data-source="resumo" data-field="ativos" data-row="0"></p>
+        <p class="gcs-kpi-sub"><span data-draw="num" data-source="resumo" data-field="foco" data-row="0"></span> na Carteira 2027</p>
+      </div>
+      <div class="gcs-kpi" id="kpi-contato">
+        <p class="gcs-kpi-rot">Sem contato no prazo</p>
+        <p class="gcs-kpi-num dash-skeleton" data-draw="num" data-source="resumo" data-field="sem_contato" data-row="0"></p>
+        <p class="gcs-kpi-sub">nenhum registro em <span data-draw="cfg" data-cfg="janelaSinal"></span> dias</p>
+      </div>
+      <div class="gcs-kpi" id="kpi-saude">
+        <p class="gcs-kpi-rot">Amarelo ou vermelho</p>
+        <p class="gcs-kpi-num dash-skeleton" data-draw="num" data-source="resumo" data-field="em_alerta" data-row="0"></p>
+        <p class="gcs-kpi-sub"><span data-draw="num" data-source="resumo" data-field="risco" data-row="0"></span> em risco · <span data-draw="num" data-source="resumo" data-field="atencao" data-row="0"></span> em atenção</p>
+      </div>
+      <div class="gcs-kpi" id="kpi-uso">
+        <p class="gcs-kpi-rot">Com sinal de uso</p>
+        <p class="gcs-kpi-num dash-skeleton" data-draw="num" data-source="resumo" data-field="com_uso" data-row="0"></p>
+        <p class="gcs-kpi-sub">Zoom, encontro ou área de membros em <span data-draw="cfg" data-cfg="janelaSinal"></span> dias</p>
+      </div>
+      <div class="gcs-kpi" id="kpi-renovacao">
+        <p class="gcs-kpi-rot">Renovações em aberto</p>
+        <p class="gcs-kpi-num dash-skeleton" data-draw="num" data-source="resumo" data-field="renov_abertas" data-row="0"></p>
+        <p class="gcs-kpi-sub">e <span data-draw="num" data-source="resumo" data-field="ciclos_aviso" data-row="0"></span> ciclos perto do fim</p>
+      </div>
+      <div class="gcs-kpi" id="kpi-pagamento">
+        <p class="gcs-kpi-rot">Pagamentos pendentes</p>
+        <p class="gcs-kpi-num dash-skeleton" data-draw="num" data-source="resumo" data-field="pagto_pendente" data-row="0"></p>
+        <p class="gcs-kpi-sub">em atraso, recusado ou aguardando</p>
+      </div>
+    </div>
+
+    <div class="gcs-hoje">
+      <div class="gcs-card" id="fila-de-acao">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2">Quem pede ação agora</h2>
+            <p class="gcs-nota">Em ordem de urgência. O registro do contato tira a pessoa da fila até o próximo gatilho.</p>
+          </div>
+          <label class="gcs-campo gcs-campo-linha" for="f-fila">Motivo
+            <select class="dash-select" id="f-fila">
+              <option value="">Todos</option>
+              <option value="pagto">Pagamento</option>
+              <option value="renov">Renovação e fim de ciclo</option>
+              <option value="contato">Contato e resposta</option>
+              <option value="rotina">Check-in, cadastro e próximo passo</option>
+              <option value="faltas">Faltas seguidas</option>
+            </select>
+          </label>
+        </div>
+        <ul class="gcs-fila" data-draw="fila" data-source="membros"></ul>
+        <p class="gcs-vazio" data-vazio="fila" hidden>Ninguém pede ação com esse filtro.</p>
+        <div class="gcs-fila-pe" id="fila-pe" hidden>
+          <p class="gcs-nota">Mostrando <b data-draw="fila-n" data-source="membros" data-n="vistos"></b> de <b data-draw="fila-n" data-source="membros" data-n="total"></b> pessoas.</p>
+          <button type="button" class="gcs-btn gcs-btn-sec gcs-duplo" data-act="fila-toda"><span class="gcs-l1">Mostrar a fila inteira</span><span class="gcs-l2">Mostrar só os mais urgentes</span></button>
+        </div>
+      </div>
+
+      <div class="gcs-lateral">
+        <div class="gcs-card" id="decisoes-do-brunno">
+          <h2 class="gcs-h2">Para decisão do Brunno</h2>
+          <ul class="gcs-lista" data-draw="decisoes" data-source="membros"></ul>
+          <p class="gcs-vazio" data-vazio="decisoes" hidden>Nada esperando decisão.</p>
+        </div>
+        <div class="gcs-card" id="proximos-encontros">
+          <h2 class="gcs-h2">Próximos encontros</h2>
+          <ul class="gcs-lista" data-draw="proximos" data-source="encontros"></ul>
+          <p class="gcs-vazio" data-vazio="proximos" hidden>Nenhum encontro futuro cadastrado. Adicione na aba Encontros e presença.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gcs-sec" id="carteira" role="tabpanel" aria-labelledby="aba-carteira" hidden>
+    <div class="gcs-card">
+      <div class="gcs-filtros">
+        <label class="gcs-campo" for="f-grupo">Grupo
+          <select class="dash-select" id="f-grupo">
+            <option value="ativos">Com acesso ativo</option>
+            <option value="">Todos, com o histórico</option>
+            <option value="Carteira 2027">Carteira 2027</option>
+            <option value="Ciclo 2026 até o fim">Ciclo 2026 até o fim</option>
+            <option value="Renovação em aberto">Renovação em aberto</option>
+            <option value="Histórico">Histórico</option>
+          </select>
+        </label>
+        <label class="gcs-campo" for="f-nivel">Nível
+          <select class="dash-select" id="f-nivel">
+            <option value="">Todos</option>
+            <option value="Circle">Circle</option>
+            <option value="Group">Group</option>
+            <option value="Mesa">Mesa</option>
+          </select>
+        </label>
+        <label class="gcs-campo" for="f-saude">Semáforo
+          <select class="dash-select" id="f-saude">
+            <option value="">Todos</option>
+            <option value="risco">Risco</option>
+            <option value="atencao">Atenção</option>
+            <option value="ok">Saudável</option>
+            <option value="sem">Sem avaliação</option>
+          </select>
+        </label>
+        <label class="gcs-campo" for="f-busca">Buscar
+          <input class="gcs-input" type="search" id="f-busca" placeholder="Nome" autocomplete="off">
+        </label>
+        <button type="button" class="gcs-btn gcs-btn-sec so-tela ap-fim" data-acao="cadastro-novo" data-pede="editar">Novo membro</button>
+      </div>
+      <div class="gcs-rolagem">
+        <table class="gcs-tabela" id="tabela-carteira" data-source="membros" data-row-key="mid">
+          <thead>
+            <tr>
+              <th data-field="membro">Membro</th>
+              <th data-field="nivel">Nível</th>
+              <th data-field="grupo">Grupo</th>
+              <th data-field="status_txt">Semáforo</th>
+              <th data-field="sinais_txt">Sinais</th>
+              <th data-field="uso_txt">Uso</th>
+              <th data-field="contato_txt">Último contato</th>
+              <th data-field="passos_txt">Entrada</th>
+              <th data-field="pagamento">Pagamento</th>
+              <th data-field="fim_txt">Fim do ciclo</th>
+              <th data-field="n_alertas" class="gcs-num">Gatilhos</th>
+            </tr>
+          </thead>
+          <tbody data-draw="tabela"></tbody>
+        </table>
+      </div>
+      <p class="gcs-vazio" data-vazio="tabela" hidden>Ninguém com esse filtro.</p>
+    </div>
+  </section>
+
+  <section class="gcs-sec" id="ficha" role="tabpanel" aria-labelledby="aba-ficha" hidden>
+    <label class="gcs-campo gcs-campo-linha" for="ficha-sel">Membro
+      <select class="dash-select" id="ficha-sel" data-draw="ficha-sel" data-source="membros"></select>
+    </label>
+
+    <div class="gcs-card" id="ficha-resumo">
+      <div class="gcs-ficha-cab">
+        <h2 class="gcs-ficha-nome" data-draw="fic" data-f="membro"></h2>
+        <span data-draw="fic-status"></span>
+        <span class="gcs-chip" data-draw="fic" data-f="nivel"></span>
+        <span class="gcs-chip" data-draw="fic" data-f="grupo"></span>
+        <span class="gcs-chip" data-draw="fic" data-f="vinculo"></span>
+        <span class="ap-cresce"></span>
+        <button type="button" class="gcs-btn gcs-btn-sec ap-btn-mini so-tela" data-acao="msg-para-membro">Criar mensagem</button>
+        <button type="button" class="gcs-btn gcs-btn-sec ap-btn-mini so-tela" data-acao="cadastro-editar" data-pede="editar">Editar cadastro</button>
+      </div>
+      <div class="gcs-al-lista" data-draw="fic-alertas"></div>
+      <p class="gcs-vazio" data-vazio="fic-alertas" hidden>Sem gatilhos no momento.</p>
+      <p class="gcs-nota" data-atende="Circle" hidden>Atendimento do Circle: coletivo conduzido, pelo WhatsApp do CS e pelo grupo. Resposta em até 8 h úteis. Check-in a cada 3 meses, por formulário, com o plano revisto por mensagem.</p>
+      <p class="gcs-nota" data-atende="Group" hidden>Atendimento do Group: coletivo, com momentos individuais, pelo WhatsApp do CS, pelo grupo e nos presenciais. Resposta em até 4 h úteis. Check-in a cada 3 meses, com conversa de 30 min ou mais.</p>
+      <p class="gcs-nota" data-atende="Mesa" hidden>Atendimento de A Mesa: direto com o Brunno, em grupo individual. Resposta em até 2 h úteis. A revisão do trimestre é com ele.</p>
+
+      <div class="gcs-semaforo" id="semaforo">
+        <div class="gcs-semaforo-leitura">
+          <p class="gcs-rot">Semáforo</p>
+          <p class="gcs-semaforo-acao" data-draw="fic" data-f="acao_txt"></p>
+          <p class="gcs-mini">Sinais positivos: <b data-draw="fic" data-f="sinais_txt"></b> · <span data-draw="fic" data-f="status_origem"></span></p>
+          <div class="gcs-acoes-linha">
+            <button type="button" class="gcs-btn gcs-btn-sec" data-act="uso-visto">Acessou a área de membros hoje</button>
+            <button type="button" class="gcs-btn gcs-btn-sec" data-act="grupo-visto" data-texto="Interagiu no grupo">Interagiu no grupo hoje</button>
+          </div>
+        </div>
+        <ul class="gcs-sinais">
+          <li class="gcs-sinal">
+            <span class="gcs-sinal-estado" data-source="membros" data-draw="fic-sinal" data-s="uso"></span>
+            <span><b>Uso</b> · esteve em uma reunião do Zoom ou em um encontro, ou entrou na área de membros, nos últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias</span>
+            <span class="gcs-mini" data-draw="fic" data-f="uso_txt"></span>
+          </li>
+          <li class="gcs-sinal">
+            <span class="gcs-sinal-estado" data-source="membros" data-draw="fic-sinal" data-s="relacao"></span>
+            <span><b>Relação</b> · respondeu a um contato, conversou a dois no Zoom ou falou no grupo nos últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias</span>
+            <span class="gcs-mini" data-draw="fic" data-f="relacao_txt"></span>
+          </li>
+          <li class="gcs-sinal">
+            <span class="gcs-sinal-estado" data-source="membros" data-draw="fic-sinal" data-s="progresso"></span>
+            <span><b>Progresso</b> · respondeu ao último check-in e contou algo que mudou</span>
+            <span class="gcs-mini" data-draw="fic" data-f="progresso_txt"></span>
+          </li>
+        </ul>
+      </div>
+
+      <dl class="gcs-dl">
+        <div><dt>Responsável</dt><dd data-draw="fic" data-f="responsavel"></dd></div>
+        <div><dt>E-mail</dt><dd data-draw="fic" data-f="email"></dd></div>
+        <div><dt>WhatsApp</dt><dd data-draw="fic" data-f="whatsapp"></dd></div>
+        <div><dt>Instagram</dt><dd data-draw="fic" data-f="instagram"></dd></div>
+        <div><dt>Área de membros · Hotmart</dt><dd data-draw="fic" data-f="hotmart_txt"></dd></div>
+        <div><dt>Reuniões no Zoom</dt><dd data-draw="fic" data-f="zoom_txt"></dd></div>
+        <div><dt>Grupo do WhatsApp</dt><dd data-draw="fic" data-f="grupo_txt"></dd></div>
+        <div><dt>Último contato</dt><dd data-draw="fic" data-f="contato_resumo"></dd></div>
+        <div><dt>Próximo passo</dt><dd data-draw="fic" data-f="passo_txt"></dd></div>
+        <div><dt>Objetivo atual</dt><dd data-draw="fic" data-f="objetivo"></dd></div>
+        <div><dt>Motivo da avaliação</dt><dd data-draw="fic" data-f="saude_motivo"></dd></div>
+        <div><dt>Para decisão do Brunno</dt><dd data-draw="fic" data-f="decisao_txt"></dd></div>
+        <div><dt>Observação e ficha da venda</dt><dd data-draw="fic" data-f="obs"></dd></div>
+      </dl>
+    </div>
+
+    <div class="gcs-colunas">
+      <div class="gcs-coluna">
+
+        <div class="gcs-card" id="ficha-contato">
+          <h3 class="gcs-h3">Registrar contato</h3>
+          <form class="gcs-form" id="form-contato">
+            <div class="gcs-form-2">
+              <label class="gcs-campo" for="c-data">Data
+                <input class="gcs-input" type="date" id="c-data" required>
+              </label>
+              <label class="gcs-campo" for="c-canal">Canal
+                <select class="dash-select" id="c-canal">
+                  <option>WhatsApp</option>
+                  <option>Grupo</option>
+                  <option>Ligação</option>
+                  <option>Encontro</option>
+                  <option>E-mail</option>
+                  <option>Instagram</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+            </div>
+            <div class="gcs-form-2">
+              <label class="gcs-campo" for="c-resposta">O membro respondeu
+                <select class="dash-select" id="c-resposta">
+                  <option value="sim">Sim, respondeu ou interagiu</option>
+                  <option value="nao">Ainda não respondeu</option>
+                </select>
+              </label>
+              <label class="gcs-campo" for="c-tipo">O que foi
+                <select class="dash-select" id="c-tipo">
+                  <option value="contato">Contato</option>
+                  <option value="conquista">Conquista contada</option>
+                </select>
+              </label>
+            </div>
+            <label class="gcs-campo" for="c-resumo">O que foi falado e o que mudou
+              <textarea class="gcs-input" id="c-resumo" rows="3" placeholder="Em uma ou duas frases"></textarea>
+            </label>
+            <div class="gcs-form-2">
+              <label class="gcs-campo" for="c-passo">Próximo passo
+                <input class="gcs-input" type="text" id="c-passo" placeholder="O que fica combinado" autocomplete="off">
+              </label>
+              <label class="gcs-campo" for="c-passo-data">Até quando
+                <input class="gcs-input" type="date" id="c-passo-data">
+              </label>
+            </div>
+            <button type="submit" class="gcs-btn">Registrar contato</button>
+          </form>
+          <div class="gcs-sugestao" id="sugestao" hidden>
+            <p class="gcs-rot">Mensagem sugerida · <span data-draw="fic-msg-titulo"></span></p>
+            <p class="gcs-msg" data-draw="fic-msg"></p>
+            <button type="button" class="gcs-btn gcs-btn-sec gcs-duplo" data-act="copiar-sug"><span class="gcs-l1">Copiar mensagem</span><span class="gcs-l2">Copiada</span></button>
+          </div>
+        </div>
+
+        <div class="gcs-card" id="ficha-checkin">
+          <h3 class="gcs-h3">Check-in dos meses 3, 6 e 9</h3>
+          <ul class="gcs-marcos" id="marcos">
+            <li class="gcs-marco"><b>Mês 3</b><span data-draw="marco" data-i="0" data-source="membros"></span><span class="gcs-mini">check-in e plano revisto</span></li>
+            <li class="gcs-marco"><b>Mês 6</b><span data-draw="marco" data-i="1" data-source="membros"></span><span class="gcs-mini">check-in e relatório de 6 meses</span></li>
+            <li class="gcs-marco"><b>Mês 9</b><span data-draw="marco" data-i="2" data-source="membros"></span><span class="gcs-mini">check-in e leitura de próximo nível</span></li>
+          </ul>
+          <p class="gcs-vazio" id="sem-marcos" hidden>Sem data de entrada no ciclo, não há check-in calculado.</p>
+          <p class="gcs-nota">Último check-in registrado: <b data-draw="fic" data-f="checkin_ultimo_txt"></b></p>
+          <p class="gcs-nota">As cinco perguntas: o que mudou no trabalho, o que avançou nas áreas escolhidas, uma conquista e uma trava, a prioridade dos próximos 90 dias e, de 0 a 10, quanto recomendaria o Golden a um colega.</p>
+          <form class="gcs-form" id="form-checkin">
+            <div class="gcs-form-2">
+              <label class="gcs-campo" for="k-data">Data do check-in
+                <input class="gcs-input" type="date" id="k-data" required>
+              </label>
+              <label class="gcs-campo" for="k-mudou">Contou algo que mudou
+                <select class="dash-select" id="k-mudou">
+                  <option value="sim">Sim</option>
+                  <option value="nao">Respondeu, sem mudança</option>
+                </select>
+              </label>
+              <label class="gcs-campo" for="k-nota">Nota de 0 a 10
+                <input class="gcs-input" type="number" id="k-nota" min="0" max="10" step="1" inputmode="numeric">
+              </label>
+              <label class="gcs-campo" for="k-subir">Sinal de próximo nível
+                <select class="dash-select" id="k-subir">
+                  <option value="nao">Sem sinal agora</option>
+                  <option value="sim">Quer subir de nível</option>
+                </select>
+              </label>
+            </div>
+            <label class="gcs-campo" for="k-texto">O que mudou, uma conquista e uma trava
+              <textarea class="gcs-input" id="k-texto" rows="2"></textarea>
+            </label>
+            <label class="gcs-campo" for="k-prio">Prioridade dos próximos 90 dias
+              <input class="gcs-input" type="text" id="k-prio" autocomplete="off">
+            </label>
+            <button type="submit" class="gcs-btn">Registrar check-in</button>
+          </form>
+        </div>
+
+        <div class="gcs-card" id="ficha-acompanhamento">
+          <h3 class="gcs-h3">Acompanhamento</h3>
+          <form class="gcs-form" id="form-acompanhamento">
+            <div class="gcs-form-2">
+              <label class="gcs-campo" for="a-saude">Avaliação de quem acompanha
+                <select class="dash-select" id="a-saude">
+                  <option value="">Seguir a sugestão dos sinais</option>
+                  <option value="ok">Em acompanhamento, verde</option>
+                  <option value="atencao">Atenção, amarelo</option>
+                  <option value="risco">Risco confirmado, vermelho</option>
+                </select>
+              </label>
+              <label class="gcs-campo" for="a-motivo">Motivo
+                <input class="gcs-input" type="text" id="a-motivo" autocomplete="off">
+              </label>
+            </div>
+            <label class="gcs-campo" for="a-objetivo">Objetivo atual do membro
+              <input class="gcs-input" type="text" id="a-objetivo" placeholder="A prioridade dele neste ciclo" autocomplete="off">
+            </label>
+            <label class="gcs-campo" for="a-decisao">Para decisão do Brunno
+              <input class="gcs-input" type="text" id="a-decisao" placeholder="Deixe em branco se não houver" autocomplete="off">
+            </label>
+            <label class="gcs-campo" for="a-obs">Observação e ficha da venda
+              <textarea class="gcs-input" id="a-obs" rows="2" placeholder="Promessa feita, objeções, riscos e particularidades"></textarea>
+            </label>
+            <button type="submit" class="gcs-btn">Salvar acompanhamento</button>
+          </form>
+        </div>
+
+        <div class="gcs-card" id="ficha-historico">
+          <h3 class="gcs-h3">Histórico de contatos</h3>
+          <ul class="gcs-lista" data-draw="fic-hist" data-source="membros"></ul>
+          <p class="gcs-vazio" data-vazio="fic-hist" hidden>Nenhum contato registrado ainda. O primeiro entra pelo formulário Registrar contato.</p>
+        </div>
+
+      </div>
+      <div class="gcs-coluna">
+
+        <div class="gcs-card" id="ficha-entregas">
+          <h3 class="gcs-h3">Jornada de entrada · primeiros 30 dias</h3>
+          <p class="gcs-nota" id="nota-jornada">Marque quando acontecer. A data fica registrada.</p>
+          <ul class="gcs-checks" id="checks">
+            <li data-item="cadastro" data-niveis="Circle Group Mesa"><label for="ck-cadastro"><input type="checkbox" id="ck-cadastro" disabled> Cadastro de entrada respondido</label> <span class="gcs-mini">vem do formulário</span></li>
+            <li data-item="boasvindas" data-niveis="Circle Group"><label for="ck-boasvindas"><input type="checkbox" id="ck-boasvindas" data-ck="boasvindas"> Boas-vindas no dia da entrada</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="boasvindas"></span></li>
+            <li data-item="acesso" data-niveis="Circle Group"><label for="ck-acesso"><input type="checkbox" id="ck-acesso" data-ck="acesso"> Acesso à área de membros e aos grupos confirmado · dia 2</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="acesso"></span></li>
+            <li data-item="webinar" data-niveis="Circle Group"><label for="ck-webinar"><input type="checkbox" id="ck-webinar" data-ck="webinar"> Webinar de boas-vindas ou gravação · até o dia 7</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="webinar"></span></li>
+            <li data-item="entrevista" data-niveis="Group"><label for="ck-entrevista"><input type="checkbox" id="ck-entrevista" data-ck="entrevista"> Entrevista de entrada, a 1ª sessão individual · até o dia 7</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="entrevista"></span></li>
+            <li data-item="raiox" data-niveis="Group"><label for="ck-raiox"><input type="checkbox" id="ck-raiox" data-ck="raiox"> Raio-x do negócio preenchido na entrevista</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="raiox"></span></li>
+            <li data-item="mapa" data-niveis="Circle Group"><label for="ck-mapa"><input type="checkbox" id="ck-mapa" data-ck="mapa"> Mapa de Partida validado pelo membro · até o dia 14</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="mapa"></span></li>
+            <li data-item="plano" data-niveis="Circle Group"><label for="ck-plano"><input type="checkbox" id="ck-plano" data-ck="plano"> Plano de 90 dias entregue · até o dia 14</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="plano"></span></li>
+            <li data-item="kit_midia" data-niveis="Circle"><label for="ck-kit_midia"><input type="checkbox" id="ck-kit_midia" data-ck="kit_midia"> Kit mídia do Circle enviado</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="kit_midia"></span></li>
+            <li data-item="welcome_kit" data-niveis="Group"><label for="ck-welcome_kit"><input type="checkbox" id="ck-welcome_kit" data-ck="welcome_kit"> Welcome Kit entregue</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="welcome_kit"></span></li>
+            <li data-item="mes1" data-niveis="Circle Group"><label for="ck-mes1"><input type="checkbox" id="ck-mes1" data-ck="mes1"> Fechamento do primeiro mês · dia 30</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="mes1"></span></li>
+          </ul>
+          <p class="gcs-nota" id="nota-mesa" hidden>A Mesa é acompanhada direto pelo Brunno. A jornada de entrada, as entregas e os encontros por nível deste painel valem para Circle e Group.</p>
+          <p class="gcs-nota" id="nota-leve" hidden>A jornada de entrada, as entregas do nível e o check-in valem para a Carteira 2027. Nos outros grupos o acompanhamento é leve, com foco na renovação.</p>
+
+          <div class="gcs-bloco" id="bloco-ciclo">
+            <h4 class="gcs-h4">Algo na mão ao longo do ciclo</h4>
+            <ul class="gcs-checks" id="checks-ciclo">
+              <li data-item="modulos_nb" data-niveis="Circle Group"><label for="ck-modulos_nb"><input type="checkbox" id="ck-modulos_nb" data-ck="modulos_nb"> Módulos do Nutrição Brasil liberados</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="modulos_nb"></span></li>
+              <li data-item="palestrese" data-niveis="Circle Group"><label for="ck-palestrese"><input type="checkbox" id="ck-palestrese" data-ck="palestrese"> Crédito no Palestre•se comunicado</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="palestrese"></span></li>
+              <li data-item="premium_nb" data-niveis="Group"><label for="ck-premium_nb"><input type="checkbox" id="ck-premium_nb" data-ck="premium_nb"> Premium no Nutrição Brasil confirmado</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="premium_nb"></span></li>
+              <li data-item="relatorio6" data-niveis="Circle Group"><label for="ck-relatorio6"><input type="checkbox" id="ck-relatorio6" data-ck="relatorio6"> Relatório dos 6 meses entregue</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="relatorio6"></span></li>
+              <li data-item="sessao2" data-niveis="Group"><label for="ck-sessao2"><input type="checkbox" id="ck-sessao2" data-ck="sessao2"> 2ª sessão individual, na revisão do meio do ano</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="sessao2"></span></li>
+              <li data-item="seu_ano" data-niveis="Circle Group"><label for="ck-seu_ano"><input type="checkbox" id="ck-seu_ano" data-ck="seu_ano"> Seu ano no Golden entregue · 60 dias antes do fim do ciclo</label> <span class="gcs-mini" data-draw="ck-data" data-source="membros" data-item="seu_ano"></span></li>
+            </ul>
+            <h4 class="gcs-h4">Encontros usados no ciclo</h4>
+            <ul class="gcs-cotas">
+              <li><span>Presenciais</span><span><b data-draw="fic" data-f="presenciais"></b> de <span data-draw="fic" data-f="cota_presenciais"></span></span></li>
+              <li><span>Encontros online</span><span><b data-draw="fic" data-f="online"></b> de <span data-draw="fic" data-f="cota_online"></span></span></li>
+              <li><span>Encontros de carreira</span><span><b data-draw="fic" data-f="carreira"></b> de <span data-draw="fic" data-f="cota_carreira"></span></span></li>
+              <li><span>Sessões em grupo</span><span><b data-draw="fic" data-f="sessoes_grupo"></b> de <span data-draw="fic" data-f="cota_grupo"></span></span></li>
+              <li><span>Abono de ausência</span><span><b data-draw="fic" data-f="abonos"></b> de <span data-draw="fic" data-f="cota_abonos"></span></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="gcs-card" id="ficha-ciclo">
+          <h3 class="gcs-h3">Ciclo e pagamento</h3>
+          <dl class="gcs-dl gcs-dl-1">
+            <div><dt>Entrada no ciclo</dt><dd data-draw="fic" data-f="entrada_txt"></dd></div>
+            <div><dt>Fim do ciclo</dt><dd data-draw="fic" data-f="fim_txt"></dd></div>
+            <div><dt>Renovação</dt><dd data-draw="fic" data-f="renovacao"></dd></div>
+            <div><dt>Pagamento</dt><dd data-draw="fic" data-f="pagamento"></dd></div>
+            <div><dt>Observação dos pagamentos</dt><dd data-draw="fic" data-f="obs_pagto"></dd></div>
+            <div><dt>Próximo passo dos pagamentos</dt><dd data-draw="fic" data-f="passo_pagto_txt"></dd></div>
+          </dl>
+        </div>
+
+        <div class="gcs-card" id="ficha-presenca">
+          <h3 class="gcs-h3">Presença nos encontros</h3>
+          <ul class="gcs-lista" data-draw="fic-presencas" data-source="encontros"></ul>
+          <p class="gcs-vazio" data-vazio="fic-presencas" hidden>Nenhum encontro realizado ou marcado para esta pessoa ainda.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="gcs-sec" id="encontros" role="tabpanel" aria-labelledby="aba-encontros" hidden>
+    <div class="gcs-enc">
+      <div class="gcs-card" id="calendario">
+        <h2 class="gcs-h2">Calendário</h2>
+        <ul class="gcs-enc-lista" data-draw="enc-lista" data-source="encontros"></ul>
+        <p class="gcs-vazio" data-vazio="enc-lista" hidden>Nenhum encontro cadastrado. Adicione o primeiro no formulário abaixo.</p>
+        <h3 class="gcs-h3">Novo encontro</h3>
+        <form class="gcs-form" id="form-encontro">
+          <label class="gcs-campo" for="e-titulo">Nome
+            <input class="gcs-input" type="text" id="e-titulo" required placeholder="Ex.: Encontro de carreira de março" autocomplete="off">
+          </label>
+          <div class="gcs-form-2">
+            <label class="gcs-campo" for="e-data">Data
+              <input class="gcs-input" type="date" id="e-data" required>
+            </label>
+            <label class="gcs-campo" for="e-fim">Até, se durar mais de um dia
+              <input class="gcs-input" type="date" id="e-fim">
+            </label>
+          </div>
+          <div class="gcs-form-2">
+            <label class="gcs-campo" for="e-tipo">Tipo
+              <select class="dash-select" id="e-tipo">
+                <option value="Presencial">Presencial</option>
+                <option value="Encontro online">Encontro online · caso clínico ou aula</option>
+                <option value="Carreira">Encontro de carreira</option>
+                <option value="Sessão em grupo">Sessão em grupo · aplicação, hot seat ou board</option>
+                <option value="Sessão individual">Sessão individual · conversa a dois</option>
+                <option value="Bônus">Bônus ou evento extra</option>
+              </select>
+            </label>
+            <label class="gcs-campo" for="e-local">Local
+              <input class="gcs-input" type="text" id="e-local" placeholder="Cidade ou link" autocomplete="off">
+            </label>
+          </div>
+          <button type="submit" class="gcs-btn">Adicionar encontro</button>
+        </form>
+      </div>
+
+      <div class="gcs-card" id="presenca">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2" data-draw="enc-titulo" data-source="encontros"></h2>
+            <p class="gcs-nota" data-draw="enc-sub" data-source="encontros"></p>
+          </div>
+          <label class="gcs-campo gcs-campo-linha" for="p-nivel">Mostrar
+            <select class="dash-select" id="p-nivel">
+              <option value="">Todos os níveis</option>
+              <option value="Mesa">Mesa</option>
+              <option value="Group">Group</option>
+              <option value="Circle">Circle</option>
+            </select>
+          </label>
+        </div>
+        <p class="gcs-nota">Marque só quem era esperado no encontro. Quem fica sem marcação não entra na conta: faltar não é falha. O abono é o de ausência presencial do Group, um por ciclo, e também fica fora da taxa. Clicar de novo desmarca.</p>
+        <form class="gcs-form gcs-form-linha" id="form-saida" hidden>
+          <label class="gcs-campo" for="s-saida">Saída do encontro
+            <input class="gcs-input" type="text" id="s-saida" placeholder="Decisão, ação ou peça pronta que o membro levou" autocomplete="off">
+          </label>
+          <button type="submit" class="gcs-btn gcs-btn-sec">Salvar saída</button>
+        </form>
+        <div class="gcs-acoes-linha" id="acoes-presenca" hidden>
+          <button type="button" class="gcs-btn gcs-btn-sec" data-act="todos-presentes">Marcar presente em quem está sem marcação</button>
+          <button type="button" class="gcs-btn gcs-btn-perigo gcs-duplo" data-act="excluir-encontro"><span class="gcs-l1">Excluir este encontro</span><span class="gcs-l2">Clique de novo para excluir</span></button>
+        </div>
+        <ul class="gcs-pres" data-draw="enc-painel" data-source="encontros"></ul>
+        <p class="gcs-vazio" data-vazio="enc-painel" hidden>Escolha um encontro no calendário para marcar a presença.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gcs-sec" id="boletim" role="tabpanel" aria-labelledby="aba-boletim" hidden>
+    <div class="gcs-colunas">
+      <div class="gcs-card" id="boletim-de-sexta">
+        <h2 class="gcs-h2">Boletim de sexta</h2>
+        <p class="gcs-nota">Cinco linhas para o Brunno ler em dois minutos e saber com quem falar na semana. O painel monta com o que está registrado: revise, copie e mande no WhatsApp.</p>
+        <div class="gcs-boletim" id="boletim-corpo">
+          <p class="gcs-bol-titulo">GOLDEN · SEMANA DE <span data-draw="bol-data" data-qual="semana"></span></p>
+          <h3 class="gcs-bol-h">CONQUISTAS</h3>
+          <ul class="gcs-bol-l" data-draw="bol" data-parte="conquistas" data-source="boletim"></ul>
+          <h3 class="gcs-bol-h">MANDAR MENSAGEM</h3>
+          <ul class="gcs-bol-l" data-draw="bol" data-parte="mensagem" data-source="boletim"></ul>
+          <h3 class="gcs-bol-h">EM RISCO</h3>
+          <ul class="gcs-bol-l" data-draw="bol" data-parte="risco" data-source="boletim"></ul>
+          <h3 class="gcs-bol-h">DATAS</h3>
+          <ul class="gcs-bol-l" data-draw="bol" data-parte="datas" data-source="boletim"></ul>
+          <h3 class="gcs-bol-h">PRECISO DE VOCÊ</h3>
+          <ul class="gcs-bol-l" data-draw="bol" data-parte="decisoes" data-source="boletim"></ul>
+        </div>
+        <button type="button" class="gcs-btn gcs-duplo" data-act="copiar-boletim" data-alvo="boletim-corpo"><span class="gcs-l1">Copiar boletim</span><span class="gcs-l2">Copiado</span></button>
+      </div>
+
+      <div class="gcs-card" id="numeros-do-mes">
+        <h2 class="gcs-h2">Números do mês</h2>
+        <p class="gcs-nota">Entram no boletim da primeira sexta depois do dia 10. A entrada do mês e a prevista vêm do fechamento financeiro e não aparecem aqui.</p>
+        <div class="gcs-boletim" id="numeros-corpo">
+          <p class="gcs-bol-titulo">GOLDEN · NÚMEROS DE <span data-draw="bol-data" data-qual="mes"></span></p>
+          <ul class="gcs-bol-l" data-draw="bol" data-parte="numeros" data-source="boletim"></ul>
+        </div>
+        <button type="button" class="gcs-btn gcs-btn-sec gcs-duplo" data-act="copiar-boletim" data-alvo="numeros-corpo"><span class="gcs-l1">Copiar números</span><span class="gcs-l2">Copiado</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="gcs-sec" id="indicadores" role="tabpanel" aria-labelledby="aba-indicadores" hidden>
+    <div class="gcs-grade">
+
+      <div class="gcs-card" id="semaforo-por-nivel" data-embeddable>
+        <h2 class="gcs-h2">Semáforo da carteira por nível</h2>
+        <ul class="gcs-legenda" data-legenda="saude">
+          <li><i class="gcs-ponto gcs-cor-ok"></i><span data-serie="saudavel">Saudável</span></li>
+          <li><i class="gcs-ponto gcs-cor-warn"></i><span data-serie="atencao">Atenção</span></li>
+          <li><i class="gcs-ponto gcs-cor-bad"></i><span data-serie="risco">Risco</span></li>
+          <li><i class="gcs-ponto gcs-cor-mudo"></i><span data-serie="sem_avaliacao">Sem avaliação</span></li>
+        </ul>
+        <div class="gcs-graf gcs-graf-baixo" data-draw="g-saude" data-source="saude_nivel"></div>
+        <p class="gcs-vazio" data-vazio="g-saude" hidden>Ninguém com acesso ativo na carteira.</p>
+        <p class="gcs-nota">Sem avaliação é quem ainda não tem contato, presença ou check-in registrados. A cor aparece com o primeiro registro.</p>
+      </div>
+
+      <div class="gcs-card" id="sinais-do-semaforo" data-embeddable>
+        <h2 class="gcs-h2">Os três sinais</h2>
+        <ul class="gcs-barras">
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Uso · Zoom, encontro ou área de membros</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="resumo" data-campo="com_uso" data-total="ativos" data-cor="ok"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="resumo" data-field="com_uso" data-row="0"></b> de <span data-draw="num" data-source="resumo" data-field="ativos" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Relação · respondeu, conversou ou falou no grupo</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="resumo" data-campo="com_relacao" data-total="ativos" data-cor="ok"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="resumo" data-field="com_relacao" data-row="0"></b> de <span data-draw="num" data-source="resumo" data-field="ativos" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Progresso · check-in com mudança</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="resumo" data-campo="com_progresso" data-total="progresso_vale" data-cor="ok"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="resumo" data-field="com_progresso" data-row="0"></b> de <span data-draw="num" data-source="resumo" data-field="progresso_vale" data-row="0"></span></span></li>
+        </ul>
+        <p class="gcs-nota">Uso e relação contam os últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias. O progresso só vale para quem já passou do primeiro check-in.</p>
+        <h3 class="gcs-h3">Notas dos check-ins</h3>
+        <ul class="gcs-barras">
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">De 9 a 10 · convidar a indicar</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="resumo" data-campo="notas_altas" data-total="checkins_com_nota" data-cor="ok"></i></span><b class="gcs-barra-n" data-draw="num" data-source="resumo" data-field="notas_altas" data-row="0"></b></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">De 7 a 8</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="resumo" data-campo="notas_medias" data-total="checkins_com_nota" data-cor="mudo"></i></span><b class="gcs-barra-n" data-draw="num" data-source="resumo" data-field="notas_medias" data-row="0"></b></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">De 0 a 6 · rever o Plano</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="resumo" data-campo="notas_baixas" data-total="checkins_com_nota" data-cor="bad"></i></span><b class="gcs-barra-n" data-draw="num" data-source="resumo" data-field="notas_baixas" data-row="0"></b></li>
+        </ul>
+        <p class="gcs-nota">Nota média: <b data-draw="num" data-source="resumo" data-field="nota_media" data-row="0"></b>, em <b data-draw="num" data-source="resumo" data-field="checkins_com_nota" data-row="0"></b> check-ins com nota. Com sinal de subida para o Group: <b data-draw="num" data-source="resumo" data-field="sinal_subir" data-row="0"></b>.</p>
+      </div>
+
+      <div class="gcs-card gcs-largo" id="presenca-por-encontro" data-embeddable>
+        <h2 class="gcs-h2">Presença por encontro</h2>
+        <div class="gcs-graf" data-draw="g-presenca" data-source="presenca_encontro"></div>
+        <p class="gcs-vazio" data-vazio="g-presenca" hidden>Nenhuma presença marcada ainda. Depois de cada encontro, marque na aba Encontros e presença e o gráfico aparece aqui.</p>
+      </div>
+
+      <div class="gcs-card gcs-largo" id="ciclos-por-mes" data-embeddable>
+        <h2 class="gcs-h2">Quando os ciclos terminam</h2>
+        <ul class="gcs-legenda" data-legenda="ciclos">
+          <li><i class="gcs-ponto gcs-cor-serie"></i><span data-serie="em_curso">Ciclo em curso</span></li>
+          <li><i class="gcs-ponto gcs-cor-warn"></i><span data-serie="em_aberto">Renovação em aberto ou ciclo vencido</span></li>
+        </ul>
+        <div class="gcs-graf" data-draw="g-ciclos" data-source="ciclos_mes"></div>
+        <p class="gcs-vazio" data-vazio="g-ciclos" hidden>Nenhum ciclo com data de término nos próximos 12 meses.</p>
+        <p class="gcs-nota">Só ciclos pagos. Cortesias não entram na conta de renovação.</p>
+      </div>
+
+      <div class="gcs-card" id="jornada-de-entrada" data-embeddable>
+        <h2 class="gcs-h2">Jornada de entrada na Carteira 2027</h2>
+        <ul class="gcs-barras">
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Cadastro de entrada respondido</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="cadastro" data-total="cadastro_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="cadastro" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="cadastro_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Boas-vindas no dia da entrada</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="boasvindas" data-total="boasvindas_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="boasvindas" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="boasvindas_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Acesso confirmado</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="acesso" data-total="acesso_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="acesso" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="acesso_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Webinar de boas-vindas</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="webinar" data-total="webinar_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="webinar" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="webinar_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Entrevista de entrada · Group</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="entrevista" data-total="entrevista_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="entrevista" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="entrevista_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Raio-x do negócio · Group</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="raiox" data-total="raiox_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="raiox" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="raiox_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Mapa de Partida validado</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="mapa" data-total="mapa_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="mapa" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="mapa_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Plano de 90 dias entregue</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="plano" data-total="plano_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="plano" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="plano_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Kit mídia · Circle</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="kit_midia" data-total="kit_midia_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="kit_midia" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="kit_midia_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Welcome Kit · Group</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="welcome_kit" data-total="welcome_kit_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="welcome_kit" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="welcome_kit_total" data-row="0"></span></span></li>
+          <li class="gcs-barra-linha"><span class="gcs-barra-rot">Fechamento do primeiro mês</span><span class="gcs-trilho"><i class="gcs-trilho-v" data-draw="barra" data-source="entrada_item" data-campo="mes1" data-total="mes1_total"></i></span><span class="gcs-barra-n"><b data-draw="num" data-source="entrada_item" data-field="mes1" data-row="0"></b> de <span data-draw="num" data-source="entrada_item" data-field="mes1_total" data-row="0"></span></span></li>
+        </ul>
+        <p class="gcs-nota">Cada linha conta só quem tem aquele passo no seu nível. A Mesa fica fora: é acompanhada direto pelo Brunno.</p>
+      </div>
+
+      <div class="gcs-card" id="pagamentos-e-niveis">
+        <h2 class="gcs-h2">Pagamentos de quem tem acesso ativo</h2>
+        <ul class="gcs-barras" data-draw="g-pagamentos" data-source="pagamentos"></ul>
+        <h3 class="gcs-h3">Carteira 2027 por nível</h3>
+        <div class="gcs-rolagem">
+          <table class="gcs-tabela gcs-tabela-curta" id="tabela-niveis" data-source="niveis" data-row-key="nivel">
+            <thead>
+              <tr>
+                <th data-field="nivel">Nível</th>
+                <th data-field="pessoas" class="gcs-num">Pessoas</th>
+                <th data-field="pagantes" class="gcs-num">Pagantes</th>
+                <th data-field="cortesias" class="gcs-num">Cortesias</th>
+              </tr>
+            </thead>
+            <tbody data-draw="g-niveis"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FINANCEIRO ===================== -->
+  <section class="gcs-sec" id="financeiro" role="tabpanel" aria-labelledby="aba-financeiro" hidden>
+    <div class="ap-estado" id="fin-fonte">
+      <span class="ap-selo" data-tom="falta">Falta configuração</span>
+      <p class="ap-estado-titulo">Hotmart ainda não ligada direto a este painel</p>
+      <p class="ap-estado-texto">A situação de pagamento de cada membro é a do cadastro, carregado da planilha em <b data-draw="carga" data-qual="carteira"></b> e atualizado à mão aqui desde então. Quando a Hotmart for conectada, recusa, atraso e regularização entram sozinhos. <span data-pede="master" hidden>O passo a passo está em Integrações.</span></p>
+    </div>
+    <div class="gcs-kpis" data-draw="fin-kpis" data-source="membros"></div>
+    <div class="gcs-grade">
+      <div class="gcs-card gcs-largo" id="fin-problemas">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2">Pagamento com problema</h2>
+            <p class="gcs-nota">Recusado, em atraso ou aguardando. Pelo playbook: aviso em 24 h; sem solução em 15 dias, sobe para o Brunno. Cada mudança de situação avisa também a Helena.</p>
+          </div>
+        </div>
+        <ul class="ap-lista" data-draw="fin-problemas" data-source="membros"></ul>
+        <p class="gcs-vazio" data-vazio="fin-problemas" hidden>Nenhum pagamento com problema agora.</p>
+      </div>
+      <div class="gcs-card" id="fin-vencendo">
+        <div>
+          <h2 class="gcs-h2">Quem está vencendo</h2>
+          <p class="gcs-nota">Ciclos pagos que terminam nos próximos 90 dias ou que já terminaram sem renovação fechada.</p>
+        </div>
+        <ul class="ap-lista" data-draw="fin-vencendo" data-source="membros"></ul>
+        <p class="gcs-vazio" data-vazio="fin-vencendo" hidden>Nenhum ciclo pago termina nos próximos 90 dias.</p>
+      </div>
+      <div class="gcs-card" id="fin-definir">
+        <div>
+          <h2 class="gcs-h2">Cobrança a definir</h2>
+          <p class="gcs-nota">Quem está sem parcelas informadas, sem cobrança no período ou fora do controle de pagamentos.</p>
+        </div>
+        <ul class="ap-lista" data-draw="fin-definir" data-source="membros"></ul>
+        <p class="gcs-vazio" data-vazio="fin-definir" hidden>Ninguém com a cobrança a definir.</p>
+      </div>
+      <div class="gcs-card gcs-largo" id="fin-todos">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2">Situação de quem tem acesso ativo</h2>
+            <p class="gcs-nota">Para mudar a situação de alguém, use o seletor da linha. A mudança fica registrada na auditoria do Science Play OS.</p>
+          </div>
+          <label class="gcs-campo gcs-campo-linha" for="fin-filtro">Mostrar
+            <select class="dash-select" id="fin-filtro">
+              <option value="">Todos</option>
+              <option value="problema">Com problema</option>
+              <option value="em-dia">Em dia ou quitado</option>
+              <option value="cortesia">Cortesia</option>
+              <option value="definir">A definir</option>
+            </select>
+          </label>
+        </div>
+        <div class="gcs-rolagem">
+          <table class="gcs-tabela">
+            <thead><tr><th>Membro</th><th>Nível</th><th>Vínculo</th><th>Pagamento</th><th>Renovação</th><th>Fim do ciclo</th><th>Observação</th></tr></thead>
+            <tbody data-draw="fin-tabela" data-source="membros"></tbody>
+          </table>
+        </div>
+        <p class="gcs-vazio" data-vazio="fin-tabela" hidden>Ninguém com esse filtro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="gcs-sec" id="automacao" role="tabpanel" aria-labelledby="aba-automacao" hidden>
+    <div class="ap-estado" id="fontes-estado">
+      <span class="ap-selo" data-tom="falta">Este módulo ainda precisa ser conectado</span>
+      <p class="ap-estado-titulo">Hotmart e Zoom ainda não entram sozinhos</p>
+      <p class="ap-estado-texto">O que aparece aqui é a última leitura carregada no banco: área de membros em <b data-draw="carga" data-qual="hotmart"></b> e reuniões do Zoom em <b data-draw="carga" data-qual="zoom"></b>. A conversa do grupo entra quando alguém traz o arquivo exportado. Essas fontes só acendem sinais, nunca rebaixam alguém sozinhas.</p>
+    </div>
+    <div class="gcs-grade">
+
+      <div class="gcs-card" id="fontes-automaticas" data-embeddable>
+        <h2 class="gcs-h2">O que entrou sozinho</h2>
+        <ul class="gcs-lista">
+          <li class="gcs-linha">
+            <b>Hotmart · área de membros</b>
+            <p><b data-draw="num" data-source="automacao" data-field="hm_com_conta" data-row="0"></b> de <b data-draw="num" data-source="automacao" data-field="hm_consultados" data-row="0"></b> pessoas consultadas têm conta. <b data-draw="num" data-source="automacao" data-field="hm_30" data-row="0"></b> entraram nos últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias e <b data-draw="num" data-source="automacao" data-field="hm_90" data-row="0"></b> nos últimos <span data-draw="cfg" data-cfg="janelaPresenca"></span>.</p>
+          </li>
+          <li class="gcs-linha">
+            <b>Zoom · reuniões com membros</b>
+            <p><b data-draw="num" data-source="automacao" data-field="zoom_reunioes" data-row="0"></b> reuniões lidas desde <span data-draw="num" data-source="automacao" data-field="zoom_desde" data-row="0"></span>: <b data-draw="num" data-source="automacao" data-field="zoom_em_grupo" data-row="0"></b> em grupo e <b data-draw="num" data-source="automacao" data-field="zoom_a_dois" data-row="0"></b> conversas a dois. <b data-draw="num" data-source="automacao" data-field="zoom_30" data-row="0"></b> pessoas estiveram em alguma nos últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias.</p>
+          </li>
+          <li class="gcs-linha">
+            <b>WhatsApp · conversa do grupo</b>
+            <p>Última mensagem lida: <b data-draw="num" data-source="automacao" data-field="grupo_ate" data-row="0"></b>. <b data-draw="num" data-source="automacao" data-field="grupo_30" data-row="0"></b> de <b data-draw="num" data-source="automacao" data-field="ativos" data-row="0"></b> pessoas com acesso ativo falaram no grupo nos últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias.</p>
+          </li>
+        </ul>
+        <p class="gcs-nota">Do Zoom só entra reunião com gente da carteira: a que tem Golden ou A Mesa no título, a que reúne três ou mais membros e a conversa a dois aberta pelo Brunno. O painel enxerga as reuniões da conta do Zoom do Brunno, as que ele abre e as de que participa.</p>
+      </div>
+
+      <div class="gcs-card" id="cadastro-que-trava" data-embeddable>
+        <h2 class="gcs-h2">Cadastro que trava a automação</h2>
+        <ul class="gcs-lista">
+          <li class="gcs-linha"><span><b data-draw="num" data-source="cadastro" data-field="pessoas" data-row="0"></b> com e-mail que a área de membros não reconhece</span><p class="gcs-mini" data-draw="num" data-source="cadastro" data-field="nomes" data-row="0"></p></li>
+          <li class="gcs-linha"><span><b data-draw="num" data-source="cadastro" data-field="pessoas" data-row="1"></b> sem e-mail na carteira</span><p class="gcs-mini" data-draw="num" data-source="cadastro" data-field="nomes" data-row="1"></p></li>
+          <li class="gcs-linha"><span><b data-draw="num" data-source="cadastro" data-field="pessoas" data-row="2"></b> sem WhatsApp na carteira</span></li>
+        </ul>
+        <p class="gcs-nota">O e-mail cruza a carteira com a área de membros. O WhatsApp cruza a carteira com a conversa do grupo. Corrija no cadastro do membro, pelo botão Editar cadastro da Ficha.</p>
+      </div>
+
+      <div class="gcs-card gcs-largo" id="reunioes-do-zoom">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2">Reuniões vindas do Zoom</h2>
+            <p class="gcs-nota">A presença no Zoom já conta como uso. Lance a reunião no calendário para ela entrar também nos encontros do nível e na taxa de presença. Quem foi reconhecido entra como presente; o resto você marca na aba Encontros e presença.</p>
+          </div>
+          <button type="button" class="gcs-btn gcs-btn-sec gcs-duplo" data-act="zoom-todas"><span class="gcs-l1">Mostrar todas as reuniões lidas</span><span class="gcs-l2">Mostrar só as recentes</span></button>
+        </div>
+        <ul class="gcs-lista" data-draw="zoom-lista" data-source="zoom_reunioes"></ul>
+        <p class="gcs-vazio" data-vazio="zoom-lista" hidden>Nenhuma reunião com membros nos últimos <span data-draw="cfg" data-cfg="janelaZoom"></span> dias.</p>
+      </div>
+
+      <div class="gcs-card" id="nomes-a-identificar">
+        <h2 class="gcs-h2">Nomes a identificar</h2>
+        <p class="gcs-nota">Nomes do Zoom ou do grupo que o painel não ligou sozinho a ninguém da carteira. Diga uma vez quem é e ele passa a reconhecer.</p>
+        <ul class="gcs-lista" data-draw="nomes-lista" data-source="nomes_pendentes"></ul>
+        <p class="gcs-vazio" data-vazio="nomes-lista" hidden>Nenhum nome esperando.</p>
+        <select id="opcoes-apelido" hidden aria-hidden="true" tabindex="-1">
+          <option value="">Quem é?</option>
+          <option value="-">Não é membro do Golden</option>
+        </select>
+        <details class="gcs-detalhes" id="nomes-ligados">
+          <summary>Nomes já ligados</summary>
+          <div class="gcs-detalhes-corpo">
+            <ul class="gcs-lista" data-draw="apelidos-lista" data-source="apelidos"></ul>
+            <p class="gcs-vazio" data-vazio="apelidos-lista" hidden>Nenhum nome ligado à mão ainda.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="gcs-card" id="conversa-do-grupo">
+        <h2 class="gcs-h2">Conversa do grupo</h2>
+        <p class="gcs-nota">No WhatsApp, abra o grupo, toque no nome dele, escolha Exportar conversa e depois Sem mídia. Traga o arquivo para cá. O painel lê o arquivo neste computador e guarda só quantas mensagens cada pessoa mandou em cada dia, nos últimos <span data-draw="cfg" data-cfg="janelaGrupo"></span> dias. O texto das mensagens não é guardado nem enviado.</p>
+        <label class="gcs-campo gcs-so-tela" for="g-arquivo">Arquivo exportado, em .txt ou .zip
+          <input class="gcs-input" type="file" id="g-arquivo" accept=".txt,.zip,text/plain,application/zip">
+        </label>
+        <p class="gcs-nota" id="g-lendo" role="status" hidden>Lendo o arquivo.</p>
+        <p class="gcs-erro" id="g-erro" role="alert" hidden>Não reconheci esse arquivo como conversa exportada do WhatsApp. Exporte de novo, sem mídia, e traga o arquivo .txt ou .zip.</p>
+        <p class="gcs-nota">Última importação: <b data-draw="num" data-source="automacao" data-field="grupo_em" data-row="0"></b> · <b data-draw="num" data-source="automacao" data-field="grupo_pessoas" data-row="0"></b> nomes na conversa guardada.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== MENSAGENS ===================== -->
+  <section class="gcs-sec" id="mensagens" role="tabpanel" aria-labelledby="aba-mensagens" hidden>
+    <p class="gcs-nota">Modelos padronizados de aviso, agendamento e acompanhamento. <b>Nenhuma mensagem deste painel é de venda:</b> o banco recusa texto com termo comercial em mensagem para membro. Escolha o modelo, a pessoa e veja como a mensagem chega.</p>
+    <div class="msg-grade">
+      <div class="gcs-card" id="msg-biblioteca">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2">Modelos</h2>
+            <p class="gcs-nota"><b data-draw="msg-conta" data-source="modelos"></b></p>
+          </div>
+          <button type="button" class="gcs-btn gcs-btn-sec" data-acao="modelo-novo" data-pede="editar">Novo modelo</button>
+        </div>
+        <div class="ap-abas" id="msg-grupos" role="group" aria-label="Tipo de modelo">
+          <button type="button" class="ap-aba" data-grupo="" aria-pressed="true">Todos</button>
+          <button type="button" class="ap-aba" data-grupo="avisos" aria-pressed="false">Avisos</button>
+          <button type="button" class="ap-aba" data-grupo="agendamentos" aria-pressed="false">Agendamentos</button>
+          <button type="button" class="ap-aba" data-grupo="jornada" aria-pressed="false">Jornada</button>
+          <button type="button" class="ap-aba" data-grupo="pagamento" aria-pressed="false">Pagamento</button>
+          <button type="button" class="ap-aba" data-grupo="datas" aria-pressed="false">Datas</button>
+          <button type="button" class="ap-aba" data-grupo="equipe" aria-pressed="false">Equipe</button>
+        </div>
+        <div class="msg-modelos">
+          <div class="ap-lista" data-draw="msg-lista" data-source="modelos"></div>
+          <p class="gcs-vazio msg-vazio" data-vazio="msg-lista" hidden>Não há dados disponíveis ainda.</p>
+        </div>
+      </div>
+
+      <div class="gcs-card" id="msg-compositor">
+        <div class="gcs-card-cab">
+          <div>
+            <h2 class="gcs-h2" id="mc-nome">Criar mensagem</h2>
+            <p class="gcs-nota" id="mc-momento">Escolha um modelo na lista ao lado.</p>
+          </div>
+          <div class="ap-linha">
+            <span class="ap-etq" id="mc-canal" hidden></span>
+            <span class="ap-etq" id="mc-situacao" hidden></span>
+            <button type="button" class="gcs-btn gcs-btn-sec ap-btn-mini" data-acao="modelo-editar" data-pede="editar" id="mc-editar" hidden>Editar modelo</button>
+          </div>
+        </div>
+        <div class="msg-comp" id="mc-corpo" hidden>
+          <form class="gcs-form" id="form-mensagem" novalidate>
+            <label class="gcs-campo" for="mc-para" id="mc-para-rot">Para
+              <select class="dash-select" id="mc-para"></select>
+            </label>
+            <p class="ap-dica-campo" id="mc-contato" hidden></p>
+            <div class="msg-vars" id="mc-vars"></div>
+            <label class="gcs-campo" for="mc-texto">Texto que será enviado
+              <textarea class="gcs-input" id="mc-texto" rows="9" spellcheck="true"></textarea>
+            </label>
+            <p class="ap-erro-campo" id="mc-venda" role="alert" hidden></p>
+            <p class="ap-dica-campo" id="mc-falta" hidden></p>
+            <div class="gcs-acoes-linha">
+              <button type="button" class="gcs-btn gcs-duplo" data-acao="msg-copiar"><span class="gcs-l1">Copiar mensagem</span><span class="gcs-l2">Copiada</span></button>
+              <a class="gcs-btn gcs-btn-sec" id="mc-zap" target="_blank" rel="noopener noreferrer" hidden>Abrir no WhatsApp</a>
+              <button type="button" class="gcs-btn gcs-btn-sec" data-acao="msg-registrar" id="mc-registrar" data-pede="editar">Registrar contato na ficha</button>
+            </div>
+            <div class="gcs-bloco" id="mc-agendar">
+              <h4 class="gcs-h4">Agendar</h4>
+              <div class="gcs-form-2">
+                <label class="gcs-campo" for="mc-dia">Dia
+                  <input class="gcs-input" type="date" id="mc-dia">
+                </label>
+                <label class="gcs-campo" for="mc-hora">Hora
+                  <input class="gcs-input" type="time" id="mc-hora" step="300">
+                </label>
+              </div>
+              <p class="gcs-nota" id="mc-quando"></p>
+              <button type="submit" class="gcs-btn gcs-btn-sec" data-pede="editar">Colocar na agenda</button>
+            </div>
+          </form>
+          <aside class="zap" aria-label="Como a mensagem chega">
+            <div class="zap-topo"><span class="zap-foto" aria-hidden="true">SP</span><div><p class="zap-nome">Atendimento Science Play</p><p class="zap-sub" id="zap-sub">WhatsApp</p></div></div>
+            <div class="zap-corpo"><div class="zap-bolha" id="zap-bolha" data-hora=""></div></div>
+            <div class="zap-pe" id="zap-pe"><span id="zap-conta"></span><span id="zap-limite"></span></div>
+          </aside>
+        </div>
+        <div class="ap-estado" id="mc-vazio" data-arte>
+          <p class="ap-estado-titulo">Escolha um modelo</p>
+          <p class="ap-estado-texto">Avisos, lembretes de encontro, confirmação de sessão, pagamento pendente, aniversário. O texto já vem com o nome da pessoa e as datas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AGENDA E FILA ===================== -->
+  <section class="gcs-sec" id="agenda" role="tabpanel" aria-labelledby="aba-agenda" hidden>
+    <div class="ap-estado" id="ag-envio">
+      <span class="ap-selo" data-tom="falta">Falta configuração</span>
+      <p class="ap-estado-titulo">O envio automático ainda não está ligado</p>
+      <p class="ap-estado-texto">Falta conectar o número do Atendimento Science Play (API da Meta) e o e-mail de avisos. Até lá, cada mensagem agendada aparece aqui na hora marcada: copie, envie e marque como enviada. Aviso com destino Helena fica guardado até a ponte com o sistema dela ser ligada.</p>
+    </div>
+    <div class="gcs-kpis" data-draw="ag-kpis" data-source="fila"></div>
+    <div class="gcs-card" id="ag-cartao">
+      <div class="gcs-card-cab">
+        <div>
+          <h2 class="gcs-h2">Agenda e fila</h2>
+          <p class="gcs-nota">Mensagens para membros e avisos internos, na ordem do horário.</p>
+        </div>
+        <button type="button" class="gcs-btn gcs-btn-sec" data-acao="ir" data-aba-destino="mensagens">Agendar mensagem</button>
+      </div>
+      <div class="ap-abas" id="ag-filtros" role="group" aria-label="Filtro da agenda">
+        <button type="button" class="ap-aba" data-filtro="agora" aria-pressed="true">Para enviar agora</button>
+        <button type="button" class="ap-aba" data-filtro="agendadas" aria-pressed="false">Agendadas</button>
+        <button type="button" class="ap-aba" data-filtro="equipe" aria-pressed="false">Avisos da equipe</button>
+        <button type="button" class="ap-aba" data-filtro="enviadas" aria-pressed="false">Enviadas</button>
+        <button type="button" class="ap-aba" data-filtro="todas" aria-pressed="false">Todas</button>
+      </div>
+      <div data-draw="ag-lista" data-source="fila"></div>
+      <p class="gcs-vazio" data-vazio="ag-lista" hidden>Não há dados disponíveis ainda.</p>
+    </div>
+  </section>
+
+  <!-- ===================== AVISOS ===================== -->
+  <section class="gcs-sec" id="avisos" role="tabpanel" aria-labelledby="aba-avisos" hidden>
+    <p class="gcs-nota">O que o painel avisa, para quem e em que ritmo. <b>Na hora</b> sai no momento do fato. <b>Resumo das 8h</b> junta tudo em uma mensagem por dia. <b>Boletim de sexta</b> são as cinco linhas da semana. Só o administrador master liga, desliga e muda quem recebe.</p>
+    <div class="gcs-card" id="av-cartao-equipe">
+      <div>
+        <h2 class="gcs-h2">Avisos para a equipe</h2>
+        <p class="gcs-nota">Chegam para Brunno, Yasmin e, no pagamento com problema, também para a Helena.</p>
+      </div>
+      <div class="gcs-rolagem">
+        <table class="gcs-tabela">
+          <thead><tr><th>Aviso</th><th>Ritmo</th><th>Quem recebe</th><th>Motor</th><th>Ligado</th></tr></thead>
+          <tbody data-draw="av-lista" data-publico="equipe" data-source="regras"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="gcs-card" id="av-cartao-membro">
+      <div>
+        <h2 class="gcs-h2">Mensagens automáticas para o membro</h2>
+        <p class="gcs-nota">Todas de utilidade e todas desligadas até o número do Atendimento Science Play estar conectado e cada modelo aprovado na Meta. Só recebe quem tem o aceite de WhatsApp marcado no cadastro.</p>
+      </div>
+      <div class="gcs-rolagem">
+        <table class="gcs-tabela">
+          <thead><tr><th>Mensagem</th><th>Ritmo</th><th>Modelo</th><th>Motor</th><th>Ligado</th></tr></thead>
+          <tbody data-draw="av-lista" data-publico="membro" data-source="regras"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="gcs-nota" id="av-nota-motor"><b>Motor.</b> "No banco" quer dizer que a regra já roda sozinha no servidor. "Aguardando" quer dizer: controle visual existente, mas ainda precisa de enforcement real no backend.</p>
+  </section>
+
+  <!-- ===================== USUÁRIOS ===================== -->
+  <section class="gcs-sec" id="usuarios" role="tabpanel" aria-labelledby="aba-usuarios" hidden>
+    <p class="gcs-nota">As contas são as do Science Play OS: mesmo e-mail e mesma senha. Aqui você define quem entra no painel de CS e com qual alcance. <b>CS</b> vê e registra. <b>Leitura</b> só vê. <b>Master</b> é o administrador do Science Play OS.</p>
+    <div class="gcs-card" id="us-cartao">
+      <div class="gcs-card-cab">
+        <div>
+          <h2 class="gcs-h2">Pessoas</h2>
+          <p class="gcs-nota" data-draw="us-resumo"></p>
+        </div>
+        <button type="button" class="gcs-btn" data-acao="usuario-novo">Adicionar pessoa</button>
+      </div>
+      <div class="gcs-rolagem">
+        <table class="gcs-tabela">
+          <thead><tr><th>Pessoa</th><th>E-mail</th><th>Acesso ao painel</th><th>Entrada</th><th>Último acesso</th><th></th></tr></thead>
+          <tbody data-draw="us-lista"></tbody>
+        </table>
+      </div>
+      <p class="gcs-vazio" data-vazio="us-lista" hidden>Não há dados disponíveis ainda.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INTEGRAÇÕES ===================== -->
+  <section class="gcs-sec" id="integracoes" role="tabpanel" aria-labelledby="aba-integracoes" hidden>
+    <p class="gcs-nota">O que já está ligado e o que falta. Chaves e senhas de cada serviço são digitadas por você, direto no cofre do servidor: elas não passam por este painel nem ficam no código.</p>
+    <div class="int-grade" data-draw="int-lista"></div>
+  </section>
+
+  <details class="gcs-detalhes so-tela" id="como-calcula">
+    <summary>Como este painel lê a carteira</summary>
+    <div class="gcs-detalhes-corpo">
+      <p><b>De onde vem cada coisa.</b> Nível, vínculo, ciclo, renovação, pagamento e cadastro ficam no cadastro de cada membro, carregado da planilha Golden · Carteira de CS 2027 em <span data-draw="carga" data-qual="carteira"></span> e editado aqui desde então. Contatos, presenças, check-ins, entregas e avaliações são registrados aqui no painel, uma vez só. Saúde, contato e próximo passo que vieram da planilha aparecem; o que for registrado no painel vale por cima.</p>
+      <p><b>Semáforo.</b> Segue o Playbook de CS, com três sinais. Uso: esteve em uma reunião do Zoom ou em um encontro, ou entrou na área de membros, nos últimos <span data-draw="cfg" data-cfg="janelaSinal"></span> dias. Relação: respondeu a um contato, conversou a dois no Zoom ou falou no grupo no mesmo prazo. Progresso: respondeu ao último check-in e contou algo que mudou.</p>
+      <p><b>O que entra sozinho.</b> A área de membros da Hotmart e as reuniões do Zoom ainda entram por carga no banco, sem atualização automática; a conversa do grupo entra quando alguém traz o arquivo exportado, e dela só fica a contagem de mensagens por pessoa e por dia. Essas fontes só acendem sinais: silêncio no grupo ou falta de acesso não rebaixam ninguém sozinhos. O que elas mostram de antes de <span data-draw="cfg" data-cfg="inicioRotina"></span> aparece na ficha como histórico e não abre a avaliação nem conta como contato. Presença marcada em encontro anterior a essa data também não abre a avaliação.</p>
+      <p><b>Cores.</b> Todos os sinais positivos, verde. Um faltando, amarelo: contato em até 5 dias úteis. Os outros casos, vermelho: contato em 48 h e novo plano, com aviso ao Brunno no Group. Até o primeiro check-in valem só uso e relação, e o progresso só entra para a Carteira 2027. Sem avaliação é quem ainda não tem nenhum registro.</p>
+      <p><b>Quem decide a cor.</b> O painel sugere pelos sinais. A avaliação de quem acompanha, quando preenchida, vale por cima. Se o cadastro de pagamentos aponta risco de não renovar, a pessoa aparece em risco até alguém avaliar.</p>
+      <p><b>Gatilhos.</b> Parcela em atraso ou recusada pede aviso em 24 h. Ciclo perto do fim avisa com <span data-draw="cfg" data-cfg="avisoCiclo"></span> dias, para o Seu ano no Golden e a conversa de valor, com <span data-draw="cfg" data-cfg="avisoProposta"></span>, para a proposta, e com <span data-draw="cfg" data-cfg="avisoLembrete"></span>, para o lembrete da cobrança. Contato sem resposta avisa depois de <span data-draw="cfg" data-cfg="esperaResposta"></span> dias. Check-in avisa com <span data-draw="cfg" data-cfg="avisoCheckin"></span> dias de antecedência. Nota até <span data-draw="cfg" data-cfg="notaBaixa"></span> no check-in pede Plano revisto; a partir de <span data-draw="cfg" data-cfg="notaAlta"></span>, com a pessoa no verde, abre o convite para indicar, que depende da aprovação do Brunno. Sinal de próximo nível no Circle pede a conversa de subida para o Group. O grupo Histórico não gera gatilhos.</p>
+      <p><b>Check-ins.</b> Meses 3, 6 e 9 contados da entrada no ciclo. A rotina do playbook começa em <span data-draw="cfg" data-cfg="inicioRotina"></span>: check-in com data anterior não fica pendente. O registro com nota e prioridade é feito na ficha.</p>
+      <p><b>Renovação.</b> Avisos de ciclo valem para quem paga. Cortesia mostra a data de saída, quando existe, e só avisa quando ela está a <span data-draw="cfg" data-cfg="avisoCiclo"></span> dias.</p>
+      <p><b>Presença.</b> Presentes sobre presentes mais faltas. Abono e sem marcação ficam fora. Faltar não é falha: a presença mostra o uso, não entra como nota.</p>
+      <p><b>Jornada e entregas.</b> Os passos da entrada e o que o membro leva na mão seguem as propostas do Playbook de CS e do Playbook de Produto; os benefícios do nível seguem a página do Golden. No Group, a entrevista de entrada é a 1ª sessão individual e a revisão do meio do ano é a 2ª. A Mesa é acompanhada direto pelo Brunno e só o cadastro entra aqui.</p>
+      <p><b>Encontros.</b> O tipo do encontro diz em qual direito do nível a presença entra: presenciais, encontros online, encontros de carreira ou sessões em grupo. Bônus e sessão individual contam como presença e uso, mas não consomem nenhum deles. Cada encontro tem uma saída registrada: decisão, ação ou peça pronta.</p>
+    </div>
+  </details>
+
+  <div id="modelos-dom" hidden></div>
+</div>
+    </main>
+  </div>
+
+  <nav class="barra-baixo" aria-label="Atalhos">
+    <button type="button" class="gcs-aba" data-aba="hoje" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Hoje</button>
+    <button type="button" class="gcs-aba" data-aba="carteira" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Carteira</button>
+    <button type="button" class="gcs-aba" data-aba="mensagens" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-6 4z"/></svg>Mensagens</button>
+    <button type="button" class="gcs-aba" data-aba="agenda" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5h4"/></svg>Agenda</button>
+    <button type="button" class="barra-mais" id="bt-mais" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+  </nav>
+</div>
+
+<div id="camadas"></div>
+
+<script src="js/vendor/supabase.js?v=1.0.0"></script>
+<script src="js/vendor/d3.min.js?v=1.0.0"></script>
+<script src="js/config.js?v=1.0.0"></script>
+<script src="js/nucleo.js?v=1.0.0"></script>
+<script src="js/modelo.js?v=1.0.0"></script>
+<script src="js/telas.js?v=1.0.0"></script>
+<script src="js/modulos.js?v=1.0.0"></script>
+<script src="js/app.js?v=1.0.0"></script>
+</body>
+</html>

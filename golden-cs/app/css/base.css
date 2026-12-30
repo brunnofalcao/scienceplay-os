@@ -1,0 +1,164 @@
+/* Golden · Customer Success
+   Base do design system: tipos, tokens do brandbook B2N e os dois temas.
+   Preto, ouro e branco. O ouro só é texto sobre preto ou grafite; no claro ele vira filete e fundo de botão.
+   As cores de sinal (verde, âmbar, vermelho) são a única exceção, e só aparecem em ponto, filete e etiqueta. */
+
+@font-face { font-family: "Oswald"; src: url("../fonts/oswald-latin-wght-normal.woff2") format("woff2"); font-weight: 200 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../fonts/dm-sans-latin-wght-italic.woff2") format("woff2"); font-weight: 100 1000; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+
+:root {
+  /* brandbook B2N */
+  --b2n-preto: #000000;
+  --b2n-ouro: #D4C89C;
+  --b2n-ouro-profundo: #C4A962;
+  --b2n-bronze: #A8905A;
+  --b2n-branco: #FFFFFF;
+  --b2n-offwhite: #F0F0F0;
+  --b2n-pedra: #B8B8B8;
+  --b2n-grafite: #1A1A1A;
+  --b2n-carvao: #0C0C0B;
+  --b2n-mudo: #9A9A94;
+  --b2n-risco: #D9634A;
+  --b2n-display: "Oswald", "Arial Narrow", Impact, sans-serif;
+  --b2n-texto: "DM Sans", Arial, Helvetica, sans-serif;
+  --b2n-editorial: "Cormorant Garamond", Georgia, serif;
+  --b2n-corte: 56deg;
+  --b2n-raio: 0px;
+  --b2n-espaco: 8px;
+  --b2n-rapido: 150ms;
+
+  /* movimento: curto e decidido */
+  --sai: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --mola: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --dur: 240ms;
+
+  /* a barra lateral é preta nos dois temas: é onde o ouro pode ser texto */
+  --nav-fundo: #000000;
+  --nav-texto: #F0F0F0;
+  --nav-mudo: #9A9A94;
+  --nav-linha: rgba(212, 200, 156, 0.18);
+  --nav-acento: #D4C89C;
+
+  /* medidas */
+  --nav-largura: 264px;
+  --cds-font-size-caption: 13px;
+  --cds-font-size-body: 15px;
+  --cds-font-size-heading: 17px;
+  --cds-font-size-title: 28px;
+  --cds-font-weight-medium: 600;
+  --cds-radius: 0px;
+  --cds-pad-xs: 4px; --cds-pad-sm: 8px; --cds-pad-md: 14px; --cds-pad-lg: 22px; --cds-pad-xl: 32px;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 14px; --cds-gap-lg: 22px; --cds-gap-xl: 32px;
+  --cds-ease-out: var(--sai);
+  --cds-dur-slow: 700ms;
+  --font-anthropic-sans: var(--b2n-texto);
+  --font-anthropic-serif: var(--b2n-display);
+}
+
+:root, [data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #000000;
+  --superficie: #0C0C0B;
+  --superficie-2: #121211;
+  --superficie-3: #1A1A1A;
+  --campo: #121211;
+  --texto: #F0F0F0;
+  --texto-2: #B8B8B8;
+  --texto-mudo: #9A9A94;
+  --linha: rgba(212, 200, 156, 0.18);
+  --linha-2: rgba(212, 200, 156, 0.10);
+  --linha-forte: rgba(212, 200, 156, 0.46);
+  --acento: #D4C89C;          /* fundo de botão, filete, marcador */
+  --acento-2: #A8905A;        /* estado ao passar o cursor */
+  --acento-texto: #D4C89C;    /* ouro como texto: só no escuro */
+  --sobre-acento: #000000;
+  --filete: #D4C89C;
+  --ok: #86B893;
+  --alerta: #E3B04B;
+  --risco: #D9634A;
+  --serie-1: #D4C89C;
+  --serie-2: #A8905A;
+  --serie-3: #F0F0F0;
+  --serie-4: #6E6A5C;
+  --sombra: 0 24px 60px rgba(0, 0, 0, 0.7);
+  --cds-chart-muted: #3B3A36;
+  --cds-chart-grid: rgba(212, 200, 156, 0.10);
+  --cds-chart-axis: rgba(212, 200, 156, 0.30);
+}
+
+[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #F0F0F0;
+  --superficie: #FFFFFF;
+  --superficie-2: #F7F7F6;
+  --superficie-3: #F0F0F0;
+  --campo: #FFFFFF;
+  --texto: #000000;
+  --texto-2: #2B2B29;
+  --texto-mudo: #5C5C57;
+  --linha: rgba(0, 0, 0, 0.13);
+  --linha-2: rgba(0, 0, 0, 0.07);
+  --linha-forte: rgba(0, 0, 0, 0.62);
+  --acento: #D4C89C;
+  --acento-2: #A8905A;
+  --acento-texto: #000000;    /* no branco o ouro nunca é texto */
+  --sobre-acento: #000000;
+  --filete: #A8905A;
+  --ok: #2E6B45;
+  --alerta: #8A5A00;
+  --risco: #B23F26;
+  --serie-1: #000000;
+  --serie-2: #A8905A;
+  --serie-3: #5C5C57;
+  --serie-4: #B8B8B8;
+  --sombra: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --cds-chart-muted: #D2D2CE;
+  --cds-chart-grid: rgba(0, 0, 0, 0.08);
+  --cds-chart-axis: rgba(0, 0, 0, 0.35);
+}
+
+:root, [data-tema] {
+  /* o que as telas do painel esperam encontrar */
+  --color-fg: var(--texto);
+  --color-fg-muted: var(--texto-mudo);
+  --color-bg: var(--fundo);
+  --color-panel: var(--superficie);
+  --color-border-line: var(--linha);
+  --color-ok: var(--ok);
+  --color-warn: var(--alerta);
+  --color-bad: var(--risco);
+  --cds-text-secondary: var(--texto-mudo);
+  --cds-surface-popover: var(--superficie-3);
+  --cds-border: var(--linha-forte);
+  --cds-shadow-popover: var(--sombra);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--b2n-texto);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+[hidden] { display: none !important; }
+img { max-width: 100%; display: block; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--b2n-ouro); color: #000; }
+:focus-visible { outline: 2px solid var(--b2n-ouro); outline-offset: 2px; }
+[data-tema="claro"] :focus-visible { outline-color: #000; box-shadow: 0 0 0 4px var(--b2n-ouro); }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
